@@ -6,6 +6,8 @@
     Array.prototype.push.call(arr1,4,5,6);
     Math.max.apply({},arr2);
 
+apply and call are the same thing except one accepts the arguments to be passed to the function in array form the other in parameter form.
+
 ---
 **js中继承的一种实现方法**
 
