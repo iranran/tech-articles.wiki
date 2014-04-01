@@ -1,3 +1,7 @@
+## 需求
+
+* 统计log4j业务日志中排重后的userid
+
 Resources：
 
 [8 Linux Commands Every Developer Should Know](http://blog.jayfields.com/2012/08/8-linux-commands-every-developer-should.html)
