@@ -6,7 +6,7 @@
 
 * 目录格式
 
-     /home/readLogConfig/198-1/2014-03-31/positionDataLog.log.2014-03-31
+     /home/logs/198-1/2014-03-31/dataLog.log.2014-03-31
 
     其中后面三部分是可变的
 
@@ -25,8 +25,8 @@
 
 **linux命令**
 
-    cat /home/readLogConfig/*/2014*/positionDataLog.log.* | awk '$1~/^([0-9])+$/{print $1}' |sort|uniq  > userids.txt
-    #/home/readLogConfig/*/2014*/positionDataLog.log.* 找到所有目录下的日志文件
+    cat /home/logs/*/2014*/dataLog.log.* | awk '$1~/^([0-9])+$/{print $1}' |sort|uniq  > userids.txt
+    #/home/logs/*/2014*/dataLog.log.* 找到所有目录下的日志文件
     #$1~/^([0-9])+  过滤第一个域只有数字才显示出来
     #{print $1} 统计userid只print $1即可
     #sort|uniq 两个命令结合进行排重，由于uniq排重认为相临的两行是重复的，而对于间隔的不认为是重复的，所以结合sort便可实现真正的排重
