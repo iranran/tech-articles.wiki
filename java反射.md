@@ -71,6 +71,18 @@ JAVA反射机制是在运行状态中，对于任意一个类，都能够知道�
 	}
  ```
 
+* **动态执行方法**
+ ```
+@Test
+	public void testMethodInvoke() throws Exception{
+		Class<?> s = Class.forName("interview.proxyandreflection.Person");
+		Object obj = s.newInstance();
+		Method setmethod = s.getDeclaredMethod("setMobileno", String.class);
+		Method getmethod = s.getDeclaredMethod("getMobileno");
+		setmethod.invoke(obj, "jackie");
+		assertEquals(getmethod.invoke(obj),"jackie");
+	}
+ ```
 * **应用场景**
 框架类为了适应各种需求，要动态处理大量的使用反射，
 
