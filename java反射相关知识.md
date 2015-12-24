@@ -99,3 +99,5 @@ getDeclaredMethod(String, Class<?>...)
 动态处理类、方法等的调用，难于跟踪调试
 反射包括了一些动态类型，所以JVM无法对这些代码进行优化。因此，反射操作的效率要比那些非反射操作低得多。我们应该避免在经常被 执行的代码或对性能要求很高的程序中使用反射。
 代码执行一些在正常情况下不被允许的操作（比如访问私有的属性和方法），所以使用反射可能会导致意料之外的副作用－－代码有功能上的错误，降低可移植性。
+
+代码见： https://github.com/iranran/tech-articles/tree/master/src/main/java/com/tech/learning/proxyandreflection
