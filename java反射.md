@@ -27,8 +27,17 @@ JAVA反射机制是在运行状态中，对于任意一个类，都能够知道�
 		}
 	}
  ```
-
-
+ ```
+getFields()
+getMethods()
+getField(String)
+getDeclaredField()
+getDeclaredFields()
+getMethods()
+getDeclaredMethods()
+getMethod(String, Class<?>...)
+getDeclaredMethod(String, Class<?>...)
+ ```
 图中的方法都是反射编程中会用到的，其中每个方法基本上都有两个实现，有Declared及没有Declared的，如getFields getDeclaredFields,区别就是没有Declared的方法，只能获取public修饰的相关内容，而有Declared的方法则可以获取所有的相关内容不只是public的
  ```
 	/**
