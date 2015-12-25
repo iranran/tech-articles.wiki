@@ -8,8 +8,12 @@ public void await() throws InterruptedException
 public void countDown()
 public boolean await(long timeout, TimeUnit unit)
 
-CountDownLatch类是一个同步计数器,创建对象时要传入计数器的初始值N，每调用一次countDown()方法，计数器减1,计数器大于0 时，
-await()方法会阻塞程序继续执行。可以是N个线程每个线程执行一次countDown()方法，也可以一个线程执行N次countDown()方法，
+CountDownLatch类是一个同步计数器,创建对象时要传入计数器的初始值N，每调用一次countDown()方法，
+
+计数器减1,计数器大于0 时，await()方法会阻塞程序继续执行。
+
+可以是N个线程每个线程执行一次countDown()方法，也可以一个线程执行N次countDown()方法，
+
 都能将基激活。另外这个方法是一锤子买卖，不能够重置count值。
 
 ```
