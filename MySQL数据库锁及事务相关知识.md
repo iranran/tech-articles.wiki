@@ -46,3 +46,19 @@ READ COMMIT和REPEATABLE READ两种隔离级别下区别如下：
 
 * 在Read committed事务隔离级别下，对于快照数据，“一致性的非锁定读”总是读取被锁定行的最新一份快照数据。
 * 在Repeatable read事务隔离级别下，对于快照数据，“一致性的非锁定读”总是读取事务开始时的行数据版本。
+
+> Mybatis在同一个事务会话中，对于同样条件进行重复查询时，第二次读直接从本地的Cache中读取数据。此时相当于事务的隔离级别是REPEATABLE_READ,即使手动将隔离级别设置成READ_COMMITTED或READ_UNCOMMITTED也不会读出其它事务的数据。这个应该算是bug，不过一般应用也没有什么问题。
+
+**7. 语句锁定情况分析**
+
+*  SELECT ... FROM ... LOCK IN SHARE MODE对读遇到的所有索引记录设置共享的next-key锁定。
+*  SELECT ... FROM ... FOR UPDATE对读遇到的所有索引记录设置独占的next-key锁定。
+*  INSERT INTO ... VALUES (...) 对被插入的行设置独占锁定。
+*  UPDATE ... WHERE ... 对搜索遇到的每个记录设置一个独占的next-key锁定。
+*  DELETE FROM ... WHERE ... 对搜索遇到的每个记录设置一个独占的next-key锁定。
+*  如果对一个表定义FOREIGN KEY约束，任何需要检查约束条件的插入，更新或删除对它看着检查约束的记录设置共享行级锁定。InnoDB在约束失败的情况下也设置这些锁定。
+
+**8. 工作中踩过的的一些坑**
+* 后台定时任务，每一个小时扫描一次数据表，但是线上总是读不到新内容，最终查明是事务隔离级别设置问题导致，功能环境设置成Read committed，现网是Repeatable read。spring aop配置的事务，while(select),导致一个事务里执行的查询都是事务开始前的最新数据，解决办法把while放在方法的外边，这样每一次select都是一个新的事务
+
+* 抽奖超发奖品。抽奖时先查询当前可产生的奖品个数，程序加锁了但是服务是多台部署的，还是产生两个人同时拿到一个值，奖品发了两次。后来苦哈哈的用Memcache写了个分布式事务，后来发现其实只要用SELECT ... FROM ... FOR UPDATE进行独占锁定就可以解决了。
