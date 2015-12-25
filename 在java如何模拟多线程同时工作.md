@@ -44,7 +44,8 @@ public class MutiThreadHappenAtSameTime {
 		
 		public void run(){
 			try {
-				//这可以进行一些准备操作，然后进行等待，直到所有线程的启动完成，然后所有线程一起发送请求
+				//这可以进行一些准备操作，然后进行等待，
+                                //直到所有线程的启动完成，然后所有线程一起发送请求
 				this.cdl.await();
 				System.err.println(new Date());
 			} catch (Exception e) {
