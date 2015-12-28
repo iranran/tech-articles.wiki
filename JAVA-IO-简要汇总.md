@@ -9,9 +9,12 @@
 ```
 FileInputStream fis = new FileInputStream(new File("file.path"));
 BufferedReader br = new  BufferedReader(new InputStreamReader(fis));
+
+FileOutputStream fos = new FileOutputStream(new File("file.path"));
+BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(fos));
 ```
 
-**InputStreamReader、OutputStreamWriter**  
+* **InputStreamReader、OutputStreamWriter**  
 
 An InputStreamReader or OutputStreamWriter is a bridge from byte streams to character streams。
 
