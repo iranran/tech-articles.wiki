@@ -49,6 +49,23 @@ FileInputStream fis = new FileInputStream(new File("file.path"));
 BufferedReader br = new  BufferedReader(new InputStreamReader(fis));
 ```
 
+* **Block Read**
+每个Input相关的read方法，都大致如下，其中有一句是说明read是要阻塞的，直到输入可用
+
+```
+//This method blocks until some input is available.
+public int read(byte b[], int off, int len) throws IOException
+```
+
+* **BufferedReader、BufferedWriter**
+
+BufferedReader和BufferedWriter类各拥有8192字符的缓冲区。当BufferedReader从字符输入流中读取时，会先尽量从输入流中读入字符数据并置入缓冲区，而之后若使用read()方法，会先从缓冲区中进行读取。
+
+如果缓冲区数据不足，才会再从输入流中读取数据对缓冲区进行填充，然后再进行读取操作。
+
+使用BufferedWriter时，写入的数据并不会先输出到目的地，而是先存储至缓冲区中。如果缓冲区中的数据满了，才会进行一次写出。
+
 * **与NIO的差异**
 
 BIO的Stream相当于NIO的Channel，但是Stream是单向的读写是分开的，而Channel读写是一个通道
+
