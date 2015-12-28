@@ -68,6 +68,21 @@ BufferedReader和BufferedWriter类各拥有8192字符的缓冲区。当BufferedR
 
 使用BufferedWriter时，写入的数据并不会先输出到目的地，而是先存储至缓冲区中。如果缓冲区中的数据满了，才会进行一次写出。
 
+* **字符串在字符流、字节流中的使用**
+
+场景，SAXReader读取xml时提供了多种读取办法，包括read(Reader)、read(InputStream)但是没有直接提供读取xml字符串的方法，可以通过正面方法进行构造：
+
+```
+Reader reader = new StringReader(xmlstr);
+InputStream is = new ByteArrayInputStream(xmlstr.getBytes("utf-8"));
+```
+
+输出流可以参考正面的代码
+```
+StringWriter sw = new StringWriter();
+OutputStream os = new ByteArrayOutputStream();
+```
+
 * **与NIO的差异**
 
 BIO的Stream相当于NIO的Channel，但是Stream是单向的读写是分开的，而Channel读写是一个通道
