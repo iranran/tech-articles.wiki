@@ -31,6 +31,33 @@ public class ConcurrentHashMap<K, V> extends AbstractMap<K, V>
 
  ConcurrentHashMap也是线程安全，但是它是分段加锁的，效率上要远高于Hashtable，它的读操作是不加锁的。
 
+* **数据结构**
+
+内部有个桶的概念，落实到代码上就是一个数组，通过key的hashcode找到table的index，如果产生碰撞则将使用链表解决冲突。
+
+```
+ transient Entry<K,V>[] table = (Entry<K,V>[]) EMPTY_TABLE;
+ static class Entry<K,V> implements Map.Entry<K,V> {
+        final K key;
+        V value;
+        Entry<K,V> next;
+        int hash;
+ }
+
+```
+
+* **ConcurrentHashMap**
+
+ConcurrentHashMap 的高并发性主要来自于三个方面：
+
+ 1. 用分离锁实现多个线程间的更深层次的共享访问。
+
+ 1. 用 HashEntery 对象的不变性来降低执行读操作的线程在遍历链表期间对加锁的需求。
+
+ 1. 通过对同一个 Volatile 变量的写 / 读访问，协调不同线程间读 / 写操作的内存可见性。
+
+ 详细见[探索 ConcurrentHashMap 高并发性的实现机制](http://www.ibm.com/developerworks/cn/java/java-lo-concurrenthashmap/)这里
+
 * **有趣的问题**
 
 [HashMap多线程死循环问题](http://blog.csdn.net/xuefeng0707/article/details/40797085)
