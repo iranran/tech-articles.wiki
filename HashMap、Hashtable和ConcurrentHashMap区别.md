@@ -31,3 +31,7 @@ public class ConcurrentHashMap<K, V> extends AbstractMap<K, V>
 
  ConcurrentHashMap也是线程安全，但是它是分段加锁的，效率上要远高于Hashtable，它的读操作是不加锁的。
 
+* **有趣的问题**
+
+[HashMap多线程死循环问题](http://blog.csdn.net/xuefeng0707/article/details/40797085)
+
