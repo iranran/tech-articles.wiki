@@ -16,13 +16,18 @@ public class ConcurrentHashMap<K, V> extends AbstractMap<K, V>
 都是实现key到value的映射
 
 * **对 null Object的处理**
-* HashMap的key、value都可以是null,类中定义了putForNullKey(V value)方法来存储null key，将其放在table数组的0索引下
-* Hashtable的key、value都不可以是null,put方法如果key或者value是null的话则抛出NullPointerException异常
-* ConcurrentHashMap 同Hashtable一样
+
+ HashMap的key、value都可以是null,类中定义了putForNullKey(V value)方法来存储null key，将其放在table数组的0索引下
+
+ Hashtable的key、value都不可以是null,put方法如果key或者value是null的话则抛出NullPointerException异常
+
+ ConcurrentHashMap 同Hashtable一样
 
 * **线程安全**
 
-* HashMap线程不安全，可以通过Collections.synchronizedMap(Map)，返回一个SynchronizedMap来实现线程安全，通过源码可以看到实际上就是SynchronizedMap装饰了原始的Map操作，在操作之前都要通过synchronized (mutex)进行同步处理。Collections中还有SynchronizedSet、SynchronizedList等同步集合的实现，原理一样。
-* Hashtable线程安全，每个操作方法前都有synchronized修饰
-* ConcurrentHashMap也是线程安全，但是它是分段加锁的，效率上要远高于Hashtable，它的读操作是不加锁的。
+ HashMap线程不安全，可以通过Collections.synchronizedMap(Map)，返回一个SynchronizedMap来实现线程安全，通过源码可以看到实际上就是SynchronizedMap装饰了原始的Map操作，在操作之前都要通过synchronized (mutex)进行同步处理。Collections中还有SynchronizedSet、SynchronizedList等同步集合的实现，原理一样。
+
+ Hashtable线程安全，每个操作方法前都有synchronized修饰
+
+ ConcurrentHashMap也是线程安全，但是它是分段加锁的，效率上要远高于Hashtable，它的读操作是不加锁的。
 
