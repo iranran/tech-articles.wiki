@@ -35,3 +35,4 @@ public class ConcurrentHashMap<K, V> extends AbstractMap<K, V>
 
 [HashMap多线程死循环问题](http://blog.csdn.net/xuefeng0707/article/details/40797085)
 
+[HashMap的工作原理](http://www.importnew.com/7099.html)
