@@ -9,33 +9,22 @@ public class ArrayList<E> extends AbstractList<E>
 
 ### 2.**变量定义**
 ```
-    /**
-     * 默认的初始化容量
-     */
+    /** 默认的初始化容量*/
     private static final int DEFAULT_CAPACITY = 10;
 
-    /**
-     * 初始化时共享的空数据的数组.
-     */
+    /** 初始化时共享的空数据的数组. */
     private static final Object[] EMPTY_ELEMENTDATA = {};
 
-    /**
-     * ArrayList的数据实际都是通过此数组进行操作，通过程序控制对数组进行动态扩容
-     */
+    /** ArrayList的数据实际都是通过此数组进行操作，通过程序控制对数组进行动态扩容*/
     private transient Object[] elementData;
 
-    /**
-     * 数组包含元素的个数
-     * @serial
-     */
+    /** 数组包含元素的个数*/
     private int size;
 ```
 
 ### 3.**构造方法定义**
 ```
-    /**
-     * 构造一个空list，但指定了初始化容量
-     */
+    /** 构造一个空list，但指定了初始化容量 */
     public ArrayList(int initialCapacity) {
         super();
         if (initialCapacity < 0)
