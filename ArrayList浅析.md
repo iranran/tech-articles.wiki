@@ -3,7 +3,8 @@
 ArrayList是一个动态数组的实现，利用它可以灵活对Array进行增加、删除而不用手动进行扩容。它实现了List接口，它是基于数组实现的，本质上就是数组的加强版本。
 
 ```
-public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAccess, Cloneable, Serializable
+public class ArrayList<E> extends AbstractList<E> 
+  implements List<E>, RandomAccess, Cloneable, Serializable
 ```
 
 ### 2.**变量定义**
@@ -28,7 +29,7 @@ ArrayList不是线程安全的，如果要多线程访问要通过程序进行�
 
 List list = Collections.synchronizedList(new ArrayList(...));
 
-### 8.fail-fast****
+### 8.**fail-fast**
 
 
 参考：
