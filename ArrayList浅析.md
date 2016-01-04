@@ -109,7 +109,8 @@ public class ArrayList<E> extends AbstractList<E>
 
 ```
     public void add(int index, E element) {
-        //检查是否越界 if (index > size || index < 0) throw new IndexOutOfBoundsException(outOfBoundsMsg(index));
+        //检查是否越界 if (index > size || index < 0) 
+         //throw new IndexOutOfBoundsException(outOfBoundsMsg(index));
         rangeCheckForAdd(index);
         //检查容量是否够用，并选择是否扩容
         ensureCapacityInternal(size + 1); 
@@ -122,7 +123,8 @@ public class ArrayList<E> extends AbstractList<E>
     }
 
     public E remove(int index) {
-        //检查是否越界 if (index >= size) throw new IndexOutOfBoundsException(outOfBoundsMsg(index));
+        //检查是否越界 if (index >= size) 
+        //throw new IndexOutOfBoundsException(outOfBoundsMsg(index));
         rangeCheck(index);
         //被修改数量，用在fail-fast使用
         modCount++;
