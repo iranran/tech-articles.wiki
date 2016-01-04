@@ -8,9 +8,68 @@ public class ArrayList<E> extends AbstractList<E>
 ```
 
 ### 2.**变量定义**
+```
+    /**
+     * 默认的初始化容量
+     */
+    private static final int DEFAULT_CAPACITY = 10;
+
+    /**
+     * 初始化时共享的空数据的数组.
+     */
+    private static final Object[] EMPTY_ELEMENTDATA = {};
+
+    /**
+     * ArrayList的数据实际都是通过此数组进行操作，通过程序控制对数组进行动态扩容
+     */
+    private transient Object[] elementData;
+
+    /**
+     * 数组包含元素的个数
+     * @serial
+     */
+    private int size;
+```
 
 ### 3.**构造方法定义**
+```
+    /**
+     * 构造一个空list，但指定了初始化容量
+     */
+    public ArrayList(int initialCapacity) {
+        super();
+        if (initialCapacity < 0)
+            throw new IllegalArgumentException("Illegal Capacity: "+
+                                               initialCapacity);
+        this.elementData = new Object[initialCapacity];
+    }
 
+    /**
+     * 构造一个空list，初始化容量为 DEFAULT_CAPACITY=10
+     * 利用此构造方法，第一次add操作就要进行grow操作
+     */
+    public ArrayList() {
+        super();
+        this.elementData = EMPTY_ELEMENTDATA;
+    }
+
+    /**
+     * Constructs a list containing the elements of the specified
+     * collection, in the order they are returned by the collection's
+     * iterator.
+     *
+     * @param c the collection whose elements are to be placed into this list
+     * @throws NullPointerException if the specified collection is null
+     */
+    public ArrayList(Collection<? extends E> c) {
+        elementData = c.toArray();
+        size = elementData.length;
+        // c.toArray might (incorrectly) not return Object[] (see 6260652)
+        if (elementData.getClass() != Object[].class)
+            elementData = Arrays.copyOf(elementData, size, Object[].class);
+    }
+
+```
 ### 4.**容量扩充**
 
 ### 5.**几个方法介绍**
