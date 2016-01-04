@@ -136,7 +136,8 @@ public class ArrayList<E> extends AbstractList<E>
             System.arraycopy(elementData, index+1, elementData, index,
                              numMoved);
        }
-        //list长度size自减，并且将值设置为null以便进行GC，否则其值将一直引用已删除的对象不能释放
+        //list长度size自减，并且将值设置为null以便进行GC，
+        //否则其值将一直引用已删除的对象不能释放
         elementData[--size] = null; 
         return oldValue;
     }
@@ -219,6 +220,8 @@ ArrayList的fail-fast机制是通过expectedModCount、modCount这两个变量�
 参考：
 
 [SystemArrayCopy 和 普通的数组复制间的差距的代码验证](https://github.com/iranran/tech-articles/blob/master/src/main/java/com/tech/learning/basic/SystemArrayCopyVsCommonArrayCopy.java)
+
+[Fail Fast 处测试用例](https://github.com/iranran/tech-articles/blob/master/src/main/java/com/tech/learning/basic/ConcurrentModificationExceptionTest.java)
 
 [Constant Amortized Time](http://stackoverflow.com/questions/200384/constant-amortized-time/)
 
