@@ -187,7 +187,7 @@ ArrayList类中返回的迭代器是fail-fast的，如果list的迭代器在创�
         }
 
         public void remove() {
-            //**检查在迭代过程中是否有变动 ②** 
+            // **检查在迭代过程中是否有变动 ②** 
             checkForComodification();
 
             try {
@@ -201,12 +201,17 @@ ArrayList类中返回的迭代器是fail-fast的，如果list的迭代器在创�
         }
 
         final void checkForComodification() {
-            //**如果在迭代过程中modCount有变动则抛出ConcurrentModificationException ③** 
+            // 如果在迭代过程中modCount有变动则抛出ConcurrentModificationException ③ 
             if (modCount != expectedModCount)
                 throw new ConcurrentModificationException();
         }
     }
 ```
+
+ArrayList的fail-fast机制是通过expectedModCount、modCount这两个变量实现的，expectedModCount是迭代器的内部变量不会变，初始化成modCount，而modCount是实例变量是可变化的，所有的add、remove及扩容操作都对此值进行递增，所以如果在迭代器创建之后再进行add等操作就会造成modCount != expectedModCount，从而发生ConcurrentModificationException。怎么感觉有点CAS的意思。
+
+那如果要在迭代过程中进行remove、add操作怎么办呢，是可以的，只是要调用迭代器的相关操作。看一下Itr.remove方法，直接调用实例的remove方法：ArrayList.this.remove(lastRet)，此时modCount值是变动的，但是在执行完删除后，又进行了一次赋值expectedModCount = modCount，这样就把问题给规避掉了。
+
 
 
 参考：
