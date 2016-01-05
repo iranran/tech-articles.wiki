@@ -15,7 +15,8 @@ public class ArrayList<E> extends AbstractList<E>
     /** 初始化时共享的空数据的数组. */
     private static final Object[] EMPTY_ELEMENTDATA = {};
 
-    /** ArrayList的数据实际都是通过此数组进行操作，通过程序控制对数组进行动态扩容。transient 代表序列化时此变量不进行序列化*/
+    /** ArrayList的数据实际都是通过此数组进行操作，通过程序控制对数组进行动态扩容。
+        transient 代表序列化时此变量不进行序列化*/
     private transient Object[] elementData;
 
     /** 数组包含元素的个数*/
