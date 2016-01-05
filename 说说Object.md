@@ -47,6 +47,39 @@ equals具有如下特性：
 
 ### 4.hashcode
 
-### 5.equals and hashcode
+返回一个对象的hash值，此方法主要使用在哈希表数据结构的相关类上，如：HashMap、Hashtable、HashSet等。
+
+hashCode的一般性契约如下：
+
+1. 在程序执行期间，只要equals方法的比较操作用到的信息没有被修改，那么对这同一个对象调用多次，hashCode方法必须始终如一地返回同一个整数。
+1. 如果两个对象根据equals方法比较是相等的，那么调用两个对象的hashCode方法必须返回相同的整数结果。
+1. 如果两个对象根据equals方法比较是不等的，则hashCode方法不一定得返回不同的整数。也就是说，两个对象用equals()方法比较返回false，它们的hashCode可以相同也可以不同。但是，应该意识到，为两个不相等的对象产生两个不同的hashCode可以改善哈希表的性能。
+
+### 5.hashcode and equals
+
+hashcode有什么用呢，其实主要用在散列集合中，它与equals判断两个key是否相等。下面是HashMap中的一段代码
+```
+        transient Entry<K,V>[] table = (Entry<K,V>[]) EMPTY_TABLE;
+
+        int hash = hash(key);
+        int i = indexFor(hash, table.length);
+        for (Entry<K,V> e = table[i]; e != null; e = e.next) {
+            Object k;
+            if (e.hash == hash && ((k = e.key) == key || key.equals(k))) {
+                //省略......
+                return oldValue;
+            }
+        }
+```
+
+第一步通过hashcode找到在table中位置，再遍历链表根据hashcode和equals找到对应的结点。具体说明可以从参考文章中体会。
 
 ### 6.wait and notify
+
+wait and notify是成对出现的，是**两个线程**间的通信。
+
+参考：
+
+[浅谈Java中的hashcode方法](http://www.cnblogs.com/dolphin0520/p/3681042.html)
+
+[sleep和wait的区别](https://github.com/iranran/tech-articles/wiki/sleep%E5%92%8Cwait%E7%9A%84%E5%8C%BA%E5%88%AB)
