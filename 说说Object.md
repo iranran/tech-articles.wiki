@@ -58,7 +58,7 @@ hashCode的一般性契约如下：
 ### 5.hashcode and equals
 
 hashcode有什么用呢，其实主要用在散列集合中，它与equals判断两个key是否相等。下面是HashMap中的一段代码
-```
+```java
         transient Entry<K,V>[] table = (Entry<K,V>[]) EMPTY_TABLE;
 
         int hash = hash(key);
