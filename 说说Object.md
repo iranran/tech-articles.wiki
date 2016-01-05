@@ -1,4 +1,4 @@
-### 1.Object国王地位
+### 1.Object - the root of the class hierarchy
 
 ### 2.toString
 
