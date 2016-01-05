@@ -2,13 +2,13 @@
 
 ArrayList是一个动态数组的实现，利用它可以灵活对Array进行增加、删除而不用手动进行扩容。它实现了List接口，它是基于数组实现的，本质上就是数组的加强版本。
 
-```
+```java
 public class ArrayList<E> extends AbstractList<E> 
   implements List<E>, RandomAccess, Cloneable, Serializable
 ```
 
 ### 2.**变量定义**
-```
+```java
     /** 默认的初始化容量*/
     private static final int DEFAULT_CAPACITY = 10;
 
@@ -24,7 +24,7 @@ public class ArrayList<E> extends AbstractList<E>
 ```
 
 ### 3.**构造方法定义**
-```
+```java
     /** 构造一个空list，但指定了初始化容量 */
     public ArrayList(int initialCapacity) {
         super();
@@ -64,7 +64,7 @@ public class ArrayList<E> extends AbstractList<E>
 
 每一次add相关操作，都要确保数组长度够用，不够用则进行扩容。
 
-```
+```java
      public boolean add(E e) {
         ensureCapacityInternal(size + 1);  // Increments modCount!!
         elementData[size++] = e; //将新元素添加到尾部，并对size自增
@@ -172,7 +172,7 @@ ArrayList类中返回的迭代器是fail-fast的，如果list的迭代器在创�
 迭代器的快速失败行为无法得到保证，因为一般来说，不可能对是否出现不同步并发修改做出任何硬性保证。快速失败迭代器会尽最大努力抛出 ConcurrentModificationException。因此，迭代器的快速失败行为应该仅用于检测 bug。
 
 “快速失败”也就是fail-fast，它是Java集合的一种错误检测机制。当多个线程对集合进行结构上的改变的操作时，有可能会产生fail-fast机制。
-```
+```java
    private class Itr implements Iterator<E> {
         int cursor;       // index of next element to return
         int lastRet = -1; // index of last element returned; -1 if no such
