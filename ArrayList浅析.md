@@ -15,7 +15,7 @@ public class ArrayList<E> extends AbstractList<E>
     /** 初始化时共享的空数据的数组. */
     private static final Object[] EMPTY_ELEMENTDATA = {};
 
-    /** ArrayList的数据实际都是通过此数组进行操作，通过程序控制对数组进行动态扩容*/
+    /** ArrayList的数据实际都是通过此数组进行操作，通过程序控制对数组进行动态扩容。transient 代表序列化时此变量不进行序列化*/
     private transient Object[] elementData;
 
     /** 数组包含元素的个数*/
@@ -142,7 +142,7 @@ public class ArrayList<E> extends AbstractList<E>
         return oldValue;
     }
 ```
-所有add、remove操作都是范围检查、数组复制，数组复制直接或者间接的调用native方法，这个性能要比for循环快的多，平时开发时也可以应用此方法。 写了一个测试类简单的测试SystemArrayCopy和普通的数组复制间的差距，在本机跑基本在7倍以上的差距。
+所有add、remove操作都是范围检查、数组复制，数组复制直接或者间接的调用native方法，这个性能要比for循环快的多，平时开发时也可以应用此方法。 写了一个测试类简单的测试System.arraycopy和普通的数组复制间的差距，在本机跑基本在7倍以上的差距。
 
 public static native void arraycopy(Object src,  int  srcPos,
                                         Object dest, int destPos,
