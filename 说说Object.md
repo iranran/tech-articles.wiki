@@ -43,7 +43,7 @@ equals具有如下特性：
 > * It is consistent(一致性): for any non-null reference values x and y, multiple invocations of x.equals(y) consistently return true or consistently return false, provided no information used in equals comparisons on the objects is modified.
 > * For any non-null reference value x, x.equals(null) **should** return false.
 
-最后一条是约定，当然你重写时可以覆盖违反约定也是可以的，如 equals(){return true;}。
+最后一条是约定，当然你重写时可以违反此约定也是可以的，如 equals(){return true;}。
 
 ### 4.hashcode
 
