@@ -108,7 +108,7 @@ public class ArrayList<E> extends AbstractList<E>
 ```
 ### 5.**几个方法介绍**
 
-```
+```java
     public void add(int index, E element) {
         //检查是否越界 if (index > size || index < 0) 
          //throw new IndexOutOfBoundsException(outOfBoundsMsg(index));
