@@ -8,6 +8,8 @@
 For each command type, the following line is added:
 cmdstat_XXX:calls=XXX,usec=XXX,usecpercall=XXX
 
+只需要简单地执行 CONFIG RESETSTAT 命令就可以重置，这样你就可以得到一个全新的统计结果。
+
 ### . Sharding 分片到一个结点上
 
 对于某些数据如果分散到多个结点上，将很难操作，可以通过客户端进行分片。
