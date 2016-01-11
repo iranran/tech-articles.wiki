@@ -1,3 +1,7 @@
+### 0.配置详解
+
+[Redis配置文件详解](http://blog.csdn.net/neubuffer/article/details/17003909)
+
 ### 1. Some Command
 
 **info commandstats**:The commandstats section provides statistics based on the command type, including the number of calls, the total **CPU time** consumed by these commands, and the **average CPU consumed** per command execution.
