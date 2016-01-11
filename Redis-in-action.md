@@ -6,4 +6,6 @@ cmdstat_XXX:calls=XXX,usec=XXX,usecpercall=XXX
 
 ### . Sharding 分片到一个结点上
 
-对于 list set zset等聚合结构，如果分散到多个结点上，将很难操作
+对于某些数据如果分散到多个结点上，将很难操作，可以通过客户端进行分片。
+
+{user:123}:name {user:123}:age 则取花括号中的值作为分片的key，这样可以保证 user:123的key都在一个结点上，便可以进行 hmget等操作了 
