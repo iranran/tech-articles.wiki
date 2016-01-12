@@ -18,7 +18,7 @@ cmdstat_XXX:calls=XXX,usec=XXX,usecpercall=XXX
 
 expire EXPIREAT PEXPIRE PEXPIREAT 都可设置过期，但这些都是对单个key生效，如果想对集合中的某些key进行过期设置就无能为力了，可以考虑用sortedsort进行维护，其score设置为要过期的时间，然后单起一个后台线程，zrangebyscore 找到过期的key值，然后进行删除操作
 
-### . Sharding 分片到一个结点上
+### 3. Sharding 分片到一个结点上
 
 对于某些数据如果分散到多个结点上，将很难操作，可以通过客户端进行分片。
 
