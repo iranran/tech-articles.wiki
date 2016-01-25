@@ -15,3 +15,6 @@ Shell代码
 
 
 [Nginx安装与使用](http://www.cnblogs.com/jianxie/p/3990377.html)
+
+
+**[ capture + proxy 实现httpclient ](http://www.tuicool.com/articles/NjAJnum)**
