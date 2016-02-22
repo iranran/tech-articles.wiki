@@ -46,4 +46,8 @@ spring的依赖注入机制，可以在运行期为组件配置所需资源，�
 
 使用 @Resource、@Autowired 和 @Qualifier 指定 Bean 的自动装配策略
 
+@Resource 使用 byName 的方式执行自动封装。@Resource 标注可以作用于带一个参数的 Setter 方法、字段，以及带一个参数的普通方法上。
+
+使用 @Autowired 注解进行装配，只能是根据类型进行匹配。
+
 
