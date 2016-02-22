@@ -51,3 +51,5 @@ spring的依赖注入机制，可以在运行期为组件配置所需资源，�
 使用 @Autowired 注解进行装配，只能是根据类型进行匹配。
 
 
+
+[http://www.cnblogs.com/xingyukun/archive/2007/10/20/931331.html](http://www.cnblogs.com/xingyukun/archive/2007/10/20/931331.html)
