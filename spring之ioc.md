@@ -53,3 +53,5 @@ spring的依赖注入机制，可以在运行期为组件配置所需资源，�
 
 
 [http://www.cnblogs.com/xingyukun/archive/2007/10/20/931331.html](http://www.cnblogs.com/xingyukun/archive/2007/10/20/931331.html)
+
+[详解 Spring 3.0 基于 Annotation 的依赖注入实现](http://www.ibm.com/developerworks/cn/opensource/os-cn-spring-iocannt/)
